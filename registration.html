@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forma - Student Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f7f0] text-[#193b35]">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-[#f7f7f0] border-b border-[#e5e9df]">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-[76px] flex justify-between items-center">
+      <a href="index.html">
+        <span class="text-2xl font-bold">forma<span class="text-[#d9f56a]">.</span></span>
+        <span class="block text-[8px] tracking-[0.2em] text-[#68736f]">VOCATIONAL HIGH SCHOOL</span>
+      </a>
+
+      <div class="hidden md:flex gap-10 text-sm font-medium">
+        <a href="index.html" class="text-[#68736f] hover:text-[#193b35] transition">Home</a>
+        <a href="catalogue.html" class="text-[#68736f] hover:text-[#193b35] transition">Majors & Services</a>
+        <a href="registration.html" class="text-[#193b35]">Admissions</a>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-4">
+        <a href="login.html" class="text-sm font-semibold hover:opacity-70">Log in</a>
+        <span class="bg-[#193b35] text-white px-5 py-3 rounded-full text-sm">Apply now</span>
+      </div>
+
+      <details class="relative md:hidden">
+        <summary class="list-none cursor-pointer border border-[#dce2d8] rounded-lg px-3 py-2 text-sm">
+          Menu ☰
+        </summary>
+        <div class="absolute right-0 top-12 w-56 bg-white border border-[#e5e9df] rounded-xl shadow-lg p-3 flex flex-col gap-3 text-sm">
+          <a href="index.html" class="p-2">Home</a>
+          <a href="catalogue.html" class="p-2">Majors & Services</a>
+          <a href="registration.html" class="p-2">Admissions</a>
+          <a href="login.html" class="p-2">Log in</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 md:py-14">
+
+    <!-- INTRO -->
+    <section class="mb-10">
+      <p class="text-xs font-bold tracking-[0.2em] text-[#68736f]">ADMISSIONS 2026/2027</p>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mt-3">Start your application.</h1>
+      <p class="text-[#68736f] mt-4 max-w-2xl leading-7">
+        Complete the registration form below to provide the information needed for your application.
+      </p>
+      <p class="text-xs text-[#68736f] mt-4">* All required fields must be completed.</p>
+    </section>
+
+    <div class="grid lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+
+      <!-- REGISTRATION FORM -->
+      <form id="registrationForm" novalidate
+        class="lg:col-span-2 bg-white border border-[#e5e9df] rounded-2xl p-5 sm:p-6 md:p-8 space-y-8">
+
+        <!-- SECTION 1 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">01 — PERSONAL INFORMATION</p>
+            <h2 class="text-xl font-bold mt-1">Personal details</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label for="fullname" class="block text-sm font-semibold mb-2">Full name *</label>
+              <input id="fullname" name="fullname" type="text" required minlength="3"
+                placeholder="Enter your full name"
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Please enter your full name (at least 3 characters).</p>
+            </div>
+
+            <div>
+              <label for="birthdate" class="block text-sm font-semibold mb-2">Date of birth *</label>
+              <input id="birthdate" name="birthdate" type="date" required
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Please select your date of birth.</p>
+            </div>
+
+            <div>
+              <fieldset>
+                <legend class="block text-sm font-semibold mb-2">Gender *</legend>
+                <div class="flex flex-wrap gap-3">
+                  <label class="flex items-center gap-2 border border-[#dce2d8] rounded-lg px-4 py-3 text-sm cursor-pointer has-[:checked]:border-[#193b35] has-[:checked]:bg-[#e9eee4]">
+                    <input type="radio" name="gender" value="male" required class="accent-[#193b35]">
+                    Male
+                  </label>
+                  <label class="flex items-center gap-2 border border-[#dce2d8] rounded-lg px-4 py-3 text-sm cursor-pointer has-[:checked]:border-[#193b35] has-[:checked]:bg-[#e9eee4]">
+                    <input type="radio" name="gender" value="female" class="accent-[#193b35]">
+                    Female
+                  </label>
+                </div>
+                <p id="genderError" class="text-xs text-red-600 mt-1 hidden">Please select your gender.</p>
+              </fieldset>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold mb-2">Phone number *</label>
+              <input id="phone" name="phone" type="tel" required
+                pattern="[0-9+() -]{8,16}" placeholder="08xxxxxxxxxx"
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Enter a valid phone number (8–16 characters).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">02 — CONTACT INFORMATION</p>
+            <h2 class="text-xl font-bold mt-1">Contact details</h2>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label for="email" class="block text-sm font-semibold mb-2">Email address *</label>
+              <input id="email" name="email" type="email" required
+                placeholder="name@example.com"
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Enter a valid email address.</p>
+            </div>
+
+            <div>
+              <label for="address" class="block text-sm font-semibold mb-2">Home address *</label>
+              <textarea id="address" name="address" rows="3" required minlength="10"
+                placeholder="Enter your full address"
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]"></textarea>
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Please enter your full address (at least 10 characters).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">03 — EDUCATION</p>
+            <h2 class="text-xl font-bold mt-1">Previous education</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label for="school" class="block text-sm font-semibold mb-2">Previous school *</label>
+              <input id="school" name="school" type="text" required
+                placeholder="School name"
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Please enter your previous school.</p>
+            </div>
+
+            <div>
+              <label for="graduation" class="block text-sm font-semibold mb-2">Graduation year *</label>
+              <select id="graduation" name="graduation" required
+                class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+                <option value="">Select year</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+              <p class="error-message text-xs text-red-600 mt-1 hidden">Please select your graduation year.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">04 — PROGRAM SELECTION</p>
+            <h2 class="text-xl font-bold mt-1">Choose your program</h2>
+          </div>
+
+          <div>
+            <label for="program" class="block text-sm font-semibold mb-2">Preferred program *</label>
+            <select id="program" name="program" required
+              class="form-field w-full border border-[#dce2d8] rounded-lg px-4 py-3 outline-none transition focus:ring-2 focus:ring-[#193b35]">
+              <option value="">Select a program</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Computer & Network Engineering">Computer & Network Engineering</option>
+              <option value="Visual Communication Design">Visual Communication Design</option>
+              <option value="Accounting & Finance">Accounting & Finance</option>
+              <option value="Hospitality Management">Hospitality Management</option>
+              <option value="Culinary Arts">Culinary Arts</option>
+            </select>
+            <p class="error-message text-xs text-red-600 mt-1 hidden">Please select your preferred program.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">05 — DOCUMENTS</p>
+            <h2 class="text-xl font-bold mt-1">Required documents</h2>
+            <p class="text-sm text-[#68736f] mt-2">Upload your supporting documents if available.</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label for="photo" class="block text-sm font-semibold mb-2">Student photograph</label>
+              <input id="photo" name="photo" type="file" accept="image/*"
+                class="w-full text-sm border border-[#dce2d8] rounded-lg p-3 file:mr-4 file:border-0 file:bg-[#e9eee4] file:px-3 file:py-2 file:rounded-md file:font-semibold">
+              <p class="text-xs text-[#68736f] mt-2">Accepted format: image files.</p>
+            </div>
+
+            <div>
+              <label for="certificate" class="block text-sm font-semibold mb-2">Graduation certificate</label>
+              <input id="certificate" name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png"
+                class="w-full text-sm border border-[#dce2d8] rounded-lg p-3 file:mr-4 file:border-0 file:bg-[#e9eee4] file:px-3 file:py-2 file:rounded-md file:font-semibold">
+              <p class="text-xs text-[#68736f] mt-2">Accepted format: PDF, JPG, or PNG.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section>
+          <div class="border-b border-[#e5e9df] pb-4 mb-5">
+            <p class="text-xs font-bold text-[#8b9d52]">06 — CONFIRMATION</p>
+            <h2 class="text-xl font-bold mt-1">Review and confirm</h2>
+          </div>
+
+          <div class="space-y-4">
+            <label class="flex items-start gap-3 text-sm leading-6">
+              <input id="accuracy" type="checkbox" required class="mt-1 h-4 w-4 accent-[#193b35]">
+              <span>I confirm that the information provided in this form is accurate and complete.</span>
+            </label>
+
+            <label class="flex items-start gap-3 text-sm leading-6">
+              <input id="terms" type="checkbox" required class="mt-1 h-4 w-4 accent-[#193b35]">
+              <span>I agree to the terms and conditions of the Forma admission process.</span>
+            </label>
+
+            <p id="confirmationError" class="text-xs text-red-600 hidden">
+              Please check both confirmation boxes before submitting.
+            </p>
+          </div>
+        </section>
+
+        <!-- FORM FEEDBACK -->
+        <div id="formMessage" role="status" aria-live="polite"
+          class="hidden rounded-xl border p-4 text-sm"></div>
+
+        <!-- FORM BUTTONS -->
+        <div class="border-t border-[#e5e9df] pt-6 flex flex-col-reverse sm:flex-row gap-3">
+          <button type="reset"
+            class="border border-[#dce2d8] px-7 py-3 rounded-full text-sm font-semibold hover:bg-[#f7f7f0] transition">
+            Reset form
+          </button>
+
+          <button type="submit"
+            class="sm:ml-auto bg-[#193b35] text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-[#28564e] focus:outline-none focus:ring-2 focus:ring-[#193b35] focus:ring-offset-2 transition">
+            Submit application →
+          </button>
+        </div>
+
+        <p class="text-xs text-[#68736f]">
+          Static demonstration form. Information and uploaded documents are not sent to a server or stored.
+        </p>
+
+      </form>
+
+      <!-- APPLICATION SUMMARY -->
+      <aside class="space-y-5 lg:sticky lg:top-24">
+
+        <div class="bg-[#193b35] text-white rounded-2xl p-6">
+          <p class="text-xs tracking-[0.2em] text-[#d9f56a] font-bold">APPLICATION SUMMARY</p>
+          <h2 class="text-2xl font-bold mt-4">Your next step starts here.</h2>
+          <p class="text-sm text-white/60 leading-6 mt-3">
+            Complete each section of the application form and prepare the required documents.
+          </p>
+
+          <div class="border-t border-white/20 mt-6 pt-5">
+            <p class="text-xs text-white/50">ADMISSION PERIOD</p>
+            <p class="font-semibold mt-1">2026 / 2027</p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <h3 class="font-bold">Application checklist</h3>
+          <ul class="mt-5 space-y-4 text-sm text-[#68736f]">
+            <li class="flex gap-3"><span class="text-[#8b9d52]">01</span> Personal information</li>
+            <li class="flex gap-3"><span class="text-[#8b9d52]">02</span> Contact details</li>
+            <li class="flex gap-3"><span class="text-[#8b9d52]">03</span> Previous education</li>
+            <li class="flex gap-3"><span class="text-[#8b9d52]">04</span> Program selection</li>
+            <li class="flex gap-3"><span class="text-[#8b9d52]">05</span> Required documents</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#e9eee4] rounded-2xl p-6">
+          <h3 class="font-bold">Need assistance?</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-2">
+            Contact the school administration if you need help with the application process.
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#193b35] text-white py-10 mt-10">
+    <div class="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row justify-between gap-5">
+      <p class="text-xl font-bold">forma<span class="text-[#d9f56a]">.</span></p>
+      <p class="text-xs text-white/50">© 2026 Forma Vocational High School.</p>
+    </div>
+  </footer>
+
+  <!-- FORM VALIDATION -->
+  <script>
+    const form = document.getElementById("registrationForm");
+    const formMessage = document.getElementById("formMessage");
+
+    const fields = [
+      "fullname",
+      "birthdate",
+      "phone",
+      "email",
+      "address",
+      "school",
+      "graduation",
+      "program"
+    ];
+
+    function validateField(field) {
+      const valid = field.checkValidity();
+      const errorMessage = field.parentElement.querySelector(".error-message");
+
+      field.classList.toggle("border-red-500", !valid);
+      field.classList.toggle("bg-red-50", !valid);
+      field.classList.toggle("border-green-600", valid);
+      field.classList.toggle("bg-green-50", valid);
+
+      if (errorMessage) {
+        errorMessage.classList.toggle("hidden", valid);
+      }
+
+      return valid;
+    }
+
+    fields.forEach((id) => {
+      const field = document.getElementById(id);
+
+      field.addEventListener("blur", () => {
+        validateField(field);
+      });
+
+      field.addEventListener("input", () => {
+        if (field.classList.contains("border-red-500") ||
+            field.classList.contains("border-green-600")) {
+          validateField(field);
+        }
+      });
+
+      field.addEventListener("change", () => {
+        if (field.classList.contains("border-red-500") ||
+            field.classList.contains("border-green-600")) {
+          validateField(field);
+        }
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      let isValid = true;
+      let firstInvalidField = null;
+
+      fields.forEach((id) => {
+        const field = document.getElementById(id);
+
+        if (!validateField(field)) {
+          isValid = false;
+          if (!firstInvalidField) firstInvalidField = field;
+        }
+      });
+
+      const genderValid = Boolean(
+        form.querySelector('input[name="gender"]:checked')
+      );
+
+      document.getElementById("genderError").classList.toggle("hidden", genderValid);
+
+      if (!genderValid) {
+        isValid = false;
+      }
+
+      const confirmationValid =
+        document.getElementById("accuracy").checked &&
+        document.getElementById("terms").checked;
+
+      document.getElementById("confirmationError")
+        .classList.toggle("hidden", confirmationValid);
+
+      if (!confirmationValid) {
+        isValid = false;
+      }
+
+      if (!isValid) {
+        formMessage.className =
+          "rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700";
+
+        formMessage.textContent =
+          "Submission unsuccessful. Please correct the fields marked in red and complete all required confirmations.";
+
+        if (firstInvalidField) {
+          firstInvalidField.focus();
+        } else if (!genderValid) {
+          form.querySelector('input[name="gender"]').focus();
+        }
+
+        formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      formMessage.className =
+        "rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800";
+
+      formMessage.textContent =
+        "Validation successful! All required information is complete. This demonstration does not send or store your application.";
+
+      formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        document.querySelectorAll(".form-field").forEach((field) => {
+          field.classList.remove(
+            "border-red-500",
+            "bg-red-50",
+            "border-green-600",
+            "bg-green-50"
+          );
+        });
+
+        document.querySelectorAll(".error-message").forEach((error) => {
+          error.classList.add("hidden");
+        });
+
+        document.getElementById("genderError").classList.add("hidden");
+        document.getElementById("confirmationError").classList.add("hidden");
+
+        formMessage.className = "hidden";
+        formMessage.textContent = "";
+      }, 0);
+    });
+  </script>
+
+</body>
+</html>

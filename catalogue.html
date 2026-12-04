@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forma - Majors & Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f7f0] text-[#193b35]">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-[#f7f7f0] border-b border-[#e5e9df]">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-[76px] flex justify-between items-center">
+      <a href="index.html">
+        <span class="text-2xl font-bold">forma<span class="text-[#d9f56a]">.</span></span>
+        <span class="block text-[8px] tracking-[0.2em] text-[#68736f]">VOCATIONAL HIGH SCHOOL</span>
+      </a>
+
+      <div class="hidden md:flex gap-10 text-sm font-medium">
+        <a href="index.html">Home</a>
+        <a href="catalogue.html">Majors & Services</a>
+        <a href="registration.html">Admissions</a>
+      </div>
+
+      <div class="hidden sm:flex gap-4 items-center">
+        <a href="login.html" class="text-sm font-semibold">Log in</a>
+        <a href="registration.html" class="bg-[#193b35] text-white px-5 py-3 rounded-full text-sm">Apply now ↗</a>
+      </div>
+
+      <details class="relative md:hidden">
+        <summary class="list-none cursor-pointer border border-[#dce2d8] rounded-lg px-3 py-2 text-sm">Menu ☰</summary>
+        <div class="absolute right-0 top-12 w-56 bg-white border rounded-xl shadow-lg p-3 flex flex-col gap-3 text-sm">
+          <a href="index.html" class="p-2">Home</a>
+          <a href="catalogue.html" class="p-2">Majors & Services</a>
+          <a href="registration.html" class="p-2">Admissions</a>
+          <a href="login.html" class="p-2">Log in</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main class="max-w-[1400px] mx-auto px-6 lg:px-10 py-16">
+
+    <!-- INTRO -->
+    <section class="max-w-2xl">
+      <p class="text-xs font-bold tracking-[0.2em] text-[#68736f]">EXPLORE FORMA</p>
+      <h1 class="text-4xl md:text-6xl font-bold mt-4">Find your direction.</h1>
+      <p class="text-[#68736f] leading-7 mt-5">
+        Explore our learning programs and student services to find the path that matches your interests.
+      </p>
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+    <section class="mt-12 bg-white border border-[#e5e9df] rounded-2xl p-5">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label for="search" class="block text-xs font-semibold mb-2">Search programs</label>
+          <input id="search" type="search" placeholder="Search a major or service..."
+            class="w-full px-4 py-3 border border-[#dce2d8] rounded-lg outline-none focus:ring-2 focus:ring-[#193b35]">
+        </div>
+        <div>
+          <label for="category" class="block text-xs font-semibold mb-2">Category</label>
+          <select id="category" class="w-full px-4 py-3 border border-[#dce2d8] rounded-lg outline-none focus:ring-2 focus:ring-[#193b35]">
+            <option value="all">All categories</option>
+            <option value="technology">Technology</option>
+            <option value="creative">Creative</option>
+            <option value="business">Business</option>
+            <option value="hospitality">Hospitality</option>
+            <option value="student services">Student Services</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mt-5">
+        <button type="button" data-category="all" class="category-button bg-[#e9eee4] px-3 py-1 rounded-full text-xs">All</button>
+        <button type="button" data-category="technology" class="category-button bg-[#f7f7f0] px-3 py-1 rounded-full text-xs">Technology</button>
+        <button type="button" data-category="creative" class="category-button bg-[#f7f7f0] px-3 py-1 rounded-full text-xs">Creative</button>
+        <button type="button" data-category="business" class="category-button bg-[#f7f7f0] px-3 py-1 rounded-full text-xs">Business</button>
+        <button type="button" data-category="hospitality" class="category-button bg-[#f7f7f0] px-3 py-1 rounded-full text-xs">Hospitality</button>
+        <button type="button" data-category="student services" class="category-button bg-[#f7f7f0] px-3 py-1 rounded-full text-xs">Student Services</button>
+      </div>
+    </section>
+
+    <!-- PROGRAM GRID -->
+    <section class="mt-10">
+      <div class="flex justify-between items-end mb-6">
+        <div>
+          <p class="text-xs font-bold tracking-[0.2em] text-[#68736f]">OUR OFFERINGS</p>
+          <h2 class="text-2xl font-bold mt-2">Programs & Services</h2>
+        </div>
+        <p id="itemCount" class="text-xs text-[#68736f]">8 items</p>
+      </div>
+
+      <div id="programGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <article data-category="technology" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">TECHNOLOGY</span>
+          <div class="text-3xl mt-8">⌘</div>
+          <h3 class="font-bold text-lg mt-5">Software Engineering</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Learn programming, software development, and application design.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="technology" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">TECHNOLOGY</span>
+          <div class="text-3xl mt-8">⌁</div>
+          <h3 class="font-bold text-lg mt-5">Computer & Network Engineering</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Explore computer systems, networking, and technical support.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="creative" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">CREATIVE</span>
+          <div class="text-3xl mt-8">✳</div>
+          <h3 class="font-bold text-lg mt-5">Visual Communication Design</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Develop visual storytelling, graphic design, and creative skills.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="business" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">BUSINESS</span>
+          <div class="text-3xl mt-8">▤</div>
+          <h3 class="font-bold text-lg mt-5">Accounting & Finance</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Understand financial records, accounting, and business operations.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="hospitality" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">HOSPITALITY</span>
+          <div class="text-3xl mt-8">⌂</div>
+          <h3 class="font-bold text-lg mt-5">Hospitality Management</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Learn hospitality services, guest relations, and management.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="hospitality" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">HOSPITALITY</span>
+          <div class="text-3xl mt-8">✧</div>
+          <h3 class="font-bold text-lg mt-5">Culinary Arts</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Explore food preparation, culinary techniques, and kitchen skills.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore program ↗</a>
+        </article>
+
+        <article data-category="student services" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">STUDENT SERVICES</span>
+          <div class="text-3xl mt-8">↗</div>
+          <h3 class="font-bold text-lg mt-5">Career Guidance</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Get support in exploring career options and future opportunities.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore service ↗</a>
+        </article>
+
+        <article data-category="student services" class="bg-white border border-[#e5e9df] rounded-2xl p-6">
+          <span class="text-xs font-bold text-[#68736f]">STUDENT SERVICES</span>
+          <div class="text-3xl mt-8">♡</div>
+          <h3 class="font-bold text-lg mt-5">Student Support</h3>
+          <p class="text-sm text-[#68736f] leading-6 mt-3">Find information and support throughout your learning journey.</p>
+          <a href="registration.html" class="inline-block mt-6 text-sm font-bold underline">Explore service ↗</a>
+        </article>
+
+      </div>
+
+      <p id="noResults" class="hidden text-center text-sm text-[#68736f] py-12">
+        No programs or services found. Try a different search or category.
+      </p>
+
+      <!-- STATIC PAGINATION -->
+      <div class="flex justify-center items-center gap-3 mt-12">
+        <span class="px-4 py-2 rounded-lg border border-[#e5e9df] text-sm text-[#68736f]">Previous</span>
+        <span class="px-4 py-2 rounded-lg bg-[#193b35] text-white text-sm">1</span>
+        <span class="px-4 py-2 rounded-lg border border-[#e5e9df] text-sm text-[#68736f]">Next</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#193b35] text-white py-12">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div><p class="text-2xl font-bold">forma<span class="text-[#d9f56a]">.</span></p><p class="text-sm text-white/60 mt-3">Learn today. Build tomorrow.</p></div>
+      <div><h3 class="font-bold mb-3">Explore</h3><div class="flex flex-col gap-2 text-sm text-white/60"><a href="catalogue.html">Programs</a><a href="registration.html">Admissions</a></div></div>
+      <div><h3 class="font-bold mb-3">Account</h3><div class="flex flex-col gap-2 text-sm text-white/60"><a href="login.html">Log in</a><a href="dashboard.html">Dashboard</a></div></div>
+      <div><h3 class="font-bold mb-3">Contact</h3><p class="text-sm text-white/60 leading-6">Contact the Forma administration for more information.</p></div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-10 border-t border-white/10 mt-10 pt-6 text-xs text-white/40">© 2026 Forma Vocational High School.</div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const categorySelect = document.getElementById("category");
+    const categoryButtons = document.querySelectorAll(".category-button");
+    const programCards = document.querySelectorAll("#programGrid article");
+    const itemCount = document.getElementById("itemCount");
+    const noResults = document.getElementById("noResults");
+
+    let activeCategory = "all";
+
+    function filterPrograms() {
+      const searchText = searchInput.value.toLowerCase().trim();
+      const selectedCategory = activeCategory;
+
+      let visibleCount = 0;
+
+      programCards.forEach(card => {
+        const cardText = card.textContent.toLowerCase();
+        const cardCategory = card.dataset.category;
+
+        const matchesSearch = cardText.includes(searchText);
+        const matchesCategory =
+          selectedCategory === "all" || cardCategory === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      itemCount.textContent = visibleCount + (visibleCount === 1 ? " item" : " items");
+
+      if (visibleCount === 0) {
+        noResults.classList.remove("hidden");
+      } else {
+        noResults.classList.add("hidden");
+      }
+    }
+
+    function updateCategoryButtons() {
+      categoryButtons.forEach(button => {
+        if (button.dataset.category === activeCategory) {
+          button.classList.add("bg-[#e9eee4]");
+          button.classList.remove("bg-[#f7f7f0]");
+        } else {
+          button.classList.remove("bg-[#e9eee4]");
+          button.classList.add("bg-[#f7f7f0]");
+        }
+      });
+    }
+
+    searchInput.addEventListener("input", filterPrograms);
+
+    categorySelect.addEventListener("change", function () {
+      activeCategory = this.value;
+      updateCategoryButtons();
+      filterPrograms();
+    });
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", function () {
+        activeCategory = this.dataset.category;
+        categorySelect.value = activeCategory;
+        updateCategoryButtons();
+        filterPrograms();
+      });
+    });
+  </script>
+
+</body>
+</html>

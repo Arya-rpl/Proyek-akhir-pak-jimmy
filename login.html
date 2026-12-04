@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forma - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f7f0] text-[#193b35] min-h-screen">
+
+  <main class="min-h-screen grid lg:grid-cols-2">
+
+    <!-- LEFT BRAND PANEL -->
+    <section class="bg-[#193b35] text-white p-10 lg:p-16 flex flex-col justify-between min-h-[350px]">
+      <div>
+        <p class="text-xs tracking-[0.2em] text-[#d9f56a] font-bold">WELCOME TO FORMA</p>
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight mt-8">
+          Your next chapter starts here.
+        </h1>
+        <p class="text-white/60 leading-7 mt-6 max-w-md">
+          Access your student account and stay connected with your learning journey.
+        </p>
+      </div>
+      <div class="mt-12">
+        <div class="w-28 h-28 rounded-full border-[16px] border-[#d9f56a]/30 flex items-center justify-center">
+          <span class="text-4xl text-[#d9f56a]">✳</span>
+        </div>
+        <p class="text-xs text-white/40 mt-8">LEARN TODAY. BUILD TOMORROW.</p>
+      </div>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <section class="flex items-center justify-center p-6 md:p-12">
+      <div class="w-full max-w-md">
+        <p class="text-xs tracking-[0.2em] font-bold text-[#68736f]">YOUR ACCOUNT</p>
+        <h2 class="text-3xl font-bold mt-3">Welcome back.</h2>
+        <p class="text-sm text-[#68736f] mt-2">Enter your account information below.</p>
+
+        <form id="loginForm" class="mt-9 space-y-5" novalidate>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">Account type</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="border border-[#dce2d8] rounded-xl p-4 flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="role" value="student" checked class="accent-[#193b35]">
+                <span class="text-sm font-medium">Student</span>
+              </label>
+              <label class="border border-[#dce2d8] rounded-xl p-4 flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="role" value="admin" class="accent-[#193b35]">
+                <span class="text-sm font-medium">Admin</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- EMAIL -->
+          <div>
+            <label for="email" class="block text-sm font-semibold mb-2">Email address</label>
+            <input id="email" type="email" required placeholder="name@example.com"
+              class="w-full px-4 py-3 rounded-lg border border-[#dce2d8] bg-white outline-none focus:ring-2 focus:ring-[#193b35] transition">
+
+            <p id="emailError" class="hidden text-xs text-red-600 mt-2">
+              Masukkan alamat email dengan format yang benar.
+            </p>
+
+            <p id="emailSuccess" class="hidden text-xs text-green-700 mt-2">
+              Format email valid.
+            </p>
+          </div>
+
+          <!-- PASSWORD -->
+          <div>
+            <label for="password" class="block text-sm font-semibold mb-2">Password</label>
+            <input id="password" type="password" required placeholder="Enter your password"
+              class="w-full px-4 py-3 rounded-lg border border-[#dce2d8] bg-white outline-none focus:ring-2 focus:ring-[#193b35] transition">
+
+            <p id="passwordError" class="hidden text-xs text-red-600 mt-2">
+              Password wajib diisi.
+            </p>
+
+            <p id="passwordSuccess" class="hidden text-xs text-green-700 mt-2">
+              Password sudah diisi.
+            </p>
+          </div>
+
+          <div class="flex justify-between items-center text-sm">
+            <label class="flex items-center gap-2">
+              <input type="checkbox" class="accent-[#193b35]">
+              Remember me
+            </label>
+            <span class="text-[#68736f]">Forgot password?</span>
+          </div>
+
+          <!-- FORM FEEDBACK -->
+          <div id="formFeedback" class="hidden rounded-lg p-3 text-sm"></div>
+
+          <button type="submit"
+            class="w-full bg-[#193b35] text-white py-3 rounded-full font-semibold hover:bg-[#193b35]/80 transition duration-300">
+            Login
+          </button>
+
+        </form>
+
+        <p class="text-sm text-center text-[#68736f] mt-7">
+          Don't have an account?
+          <a href="registration.html" class="text-[#193b35] font-bold underline">Apply now</a>
+        </p>
+
+        <p class="text-xs text-center text-[#68736f] mt-10">
+          This is a static login interface for demonstration purposes.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const emailError = document.getElementById("emailError");
+    const emailSuccess = document.getElementById("emailSuccess");
+
+    const passwordError = document.getElementById("passwordError");
+    const passwordSuccess = document.getElementById("passwordSuccess");
+
+    const formFeedback = document.getElementById("formFeedback");
+
+    // VALIDATE EMAIL
+    function validateEmail() {
+      const emailValue = emailInput.value.trim();
+
+      if (emailValue === "" || !emailInput.validity.valid) {
+        emailInput.classList.remove("border-green-500", "bg-green-50");
+        emailInput.classList.add("border-red-500", "bg-red-50");
+
+        emailError.classList.remove("hidden");
+        emailSuccess.classList.add("hidden");
+
+        return false;
+      }
+
+      emailInput.classList.remove("border-red-500", "bg-red-50");
+      emailInput.classList.add("border-green-500", "bg-green-50");
+
+      emailError.classList.add("hidden");
+      emailSuccess.classList.remove("hidden");
+
+      return true;
+    }
+
+    // VALIDATE PASSWORD
+    function validatePassword() {
+      const passwordValue = passwordInput.value;
+
+      if (passwordValue.trim() === "") {
+        passwordInput.classList.remove("border-green-500", "bg-green-50");
+        passwordInput.classList.add("border-red-500", "bg-red-50");
+
+        passwordError.classList.remove("hidden");
+        passwordSuccess.classList.add("hidden");
+
+        return false;
+      }
+
+      passwordInput.classList.remove("border-red-500", "bg-red-50");
+      passwordInput.classList.add("border-green-500", "bg-green-50");
+
+      passwordError.classList.add("hidden");
+      passwordSuccess.classList.remove("hidden");
+
+      return true;
+    }
+
+    // REAL-TIME VALIDATION
+    emailInput.addEventListener("input", () => {
+      validateEmail();
+      formFeedback.classList.add("hidden");
+    });
+
+    passwordInput.addEventListener("input", () => {
+      validatePassword();
+      formFeedback.classList.add("hidden");
+    });
+
+    // LOGIN SUBMISSION
+    loginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const emailValid = validateEmail();
+      const passwordValid = validatePassword();
+
+      if (!emailValid || !passwordValid) {
+        formFeedback.textContent = "Login gagal. Periksa kembali informasi yang dimasukkan.";
+        formFeedback.className = "rounded-lg p-3 text-sm bg-red-50 text-red-700 border border-red-200";
+        return;
+      }
+
+      formFeedback.textContent = "Validasi berhasil. Mengarahkan ke halaman...";
+      formFeedback.className = "rounded-lg p-3 text-sm bg-green-50 text-green-700 border border-green-200";
+
+      const selectedRole = document.querySelector('input[name="role"]:checked').value;
+
+      setTimeout(() => {
+        if (selectedRole === "admin") {
+          window.location.href = "dashboard.html";
+        } else {
+          window.location.href = "index.html";
+        }
+      }, 500);
+    });
+  </script>
+
+</body>
+</html>

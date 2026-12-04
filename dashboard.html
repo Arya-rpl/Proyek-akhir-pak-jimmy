@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forma - Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f7f0] text-[#193b35]">
+
+  <div class="min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#193b35] text-white hidden lg:flex flex-col justify-between shrink-0">
+
+      <div>
+        <div class="p-6 border-b border-white/10">
+          <a href="index.html" class="text-2xl font-bold">
+            forma<span class="text-[#d9f56a]">.</span>
+          </a>
+          <p class="text-[10px] tracking-[0.2em] text-white/50 mt-1">
+            ADMINISTRATOR PANEL
+          </p>
+        </div>
+
+        <nav class="p-4 space-y-2 text-sm font-medium">
+          <a href="dashboard.html" aria-current="page"
+            class="block px-4 py-3 rounded-lg bg-[#d9f56a] text-[#193b35]">
+            Dashboard
+          </a>
+
+          <a href="catalogue.html"
+            class="block px-4 py-3 rounded-lg text-white/70 hover:bg-white/10 transition">
+            Data Program
+          </a>
+
+          <a href="registration.html"
+            class="block px-4 py-3 rounded-lg text-white/70 hover:bg-white/10 transition">
+            Pendaftaran
+          </a>
+
+          <a href="index.html"
+            class="block px-4 py-3 rounded-lg text-white/70 hover:bg-white/10 transition">
+            Halaman Utama
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-white/10 text-xs text-white/50">
+        Login sebagai:
+        <p class="text-white font-semibold mt-1">Admin Forma</p>
+        <a href="login.html" class="inline-block mt-4 text-[#d9f56a] hover:underline">
+          Back to login ↗
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOPBAR -->
+      <header class="bg-white border-b border-[#e5e9df] px-4 sm:px-6 py-4">
+
+        <div class="flex justify-between items-center gap-4">
+
+          <div class="flex items-center gap-3">
+
+            <!-- MOBILE NAVIGATION -->
+            <details class="relative lg:hidden">
+              <summary class="list-none cursor-pointer border border-[#e5e9df] rounded-lg px-3 py-2 text-sm font-semibold">
+                ☰
+              </summary>
+
+              <nav class="absolute left-0 top-12 z-30 w-56 bg-[#193b35] text-white rounded-xl shadow-xl p-3 flex flex-col gap-1 text-sm">
+                <a href="dashboard.html"
+                  class="rounded-lg bg-[#d9f56a] text-[#193b35] px-3 py-3 font-semibold">
+                  Dashboard
+                </a>
+
+                <a href="catalogue.html"
+                  class="rounded-lg px-3 py-3 hover:bg-white/10">
+                  Data Program
+                </a>
+
+                <a href="registration.html"
+                  class="rounded-lg px-3 py-3 hover:bg-white/10">
+                  Pendaftaran
+                </a>
+
+                <a href="index.html"
+                  class="rounded-lg px-3 py-3 hover:bg-white/10">
+                  Halaman Utama
+                </a>
+
+                <a href="login.html"
+                  class="rounded-lg px-3 py-3 text-[#d9f56a] hover:bg-white/10">
+                  Back to login
+                </a>
+              </nav>
+            </details>
+
+            <div>
+              <h1 class="text-lg font-bold">Ringkasan Sistem</h1>
+              <p class="text-xs text-[#68736f] mt-1">
+                Administrator Dashboard
+              </p>
+            </div>
+
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-4">
+            <span class="text-sm text-[#68736f] hidden sm:inline">
+              Tahun Ajaran 2026/2027
+            </span>
+
+            <div class="h-10 w-10 rounded-full bg-[#193b35] text-white flex items-center justify-center font-bold text-sm">
+              AD
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- DASHBOARD CONTENT -->
+      <main class="w-full max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 space-y-7">
+
+        <!-- INTRODUCTION -->
+        <section class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+
+          <div>
+            <p class="text-xs tracking-[0.2em] text-[#8b9d52] font-bold">
+              OVERVIEW
+            </p>
+
+            <h2 class="text-2xl md:text-3xl font-bold mt-2">
+              Selamat Datang, Admin
+            </h2>
+
+            <p class="text-sm text-[#68736f] mt-2">
+              Berikut adalah ringkasan aktivitas pendaftaran siswa Forma.
+            </p>
+          </div>
+
+          <div class="bg-white border border-[#e5e9df] rounded-xl px-4 py-3">
+            <p class="text-xs text-[#68736f]">PERIODE PENDAFTARAN</p>
+            <p class="text-sm font-bold mt-1">2026 / 2027</p>
+          </div>
+
+        </section>
+
+        <!-- KPI CARDS -->
+        <section>
+
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold">Statistik Pendaftaran</h3>
+            <span class="text-xs text-[#68736f]">Data ilustrasi</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+            <!-- TOTAL APPLICANTS -->
+            <div class="bg-white p-5 rounded-2xl border border-[#e5e9df] shadow-sm">
+              <div class="flex justify-between items-center">
+                <p class="text-xs font-semibold text-[#68736f] uppercase tracking-wide">
+                  Total Pendaftar
+                </p>
+                <span class="h-9 w-9 rounded-xl bg-[#e9eee4] flex items-center justify-center text-lg">
+                  ▤
+                </span>
+              </div>
+
+              <p class="text-3xl font-extrabold mt-3">248</p>
+              <p class="text-xs text-green-700 font-semibold mt-2">
+                +12% bulan ini
+              </p>
+            </div>
+
+            <!-- ACTIVE STUDENTS -->
+            <div class="bg-white p-5 rounded-2xl border border-[#e5e9df] shadow-sm">
+              <div class="flex justify-between items-center">
+                <p class="text-xs font-semibold text-[#68736f] uppercase tracking-wide">
+                  Siswa Aktif
+                </p>
+                <span class="h-9 w-9 rounded-xl bg-[#e9eee4] flex items-center justify-center text-lg">
+                  ✓
+                </span>
+              </div>
+
+              <p class="text-3xl font-extrabold mt-3">186</p>
+              <p class="text-xs text-green-700 font-semibold mt-2">
+                +8% bulan ini
+              </p>
+            </div>
+
+            <!-- PENDING -->
+            <div class="bg-white p-5 rounded-2xl border border-[#e5e9df] shadow-sm">
+              <div class="flex justify-between items-center">
+                <p class="text-xs font-semibold text-[#68736f] uppercase tracking-wide">
+                  Menunggu Verifikasi
+                </p>
+                <span class="h-9 w-9 rounded-xl bg-amber-50 flex items-center justify-center text-lg">
+                  ◷
+                </span>
+              </div>
+
+              <p class="text-3xl font-extrabold mt-3">32</p>
+              <p class="text-xs text-amber-700 font-semibold mt-2">
+                Perlu diperiksa
+              </p>
+            </div>
+
+            <!-- REJECTED -->
+            <div class="bg-white p-5 rounded-2xl border border-[#e5e9df] shadow-sm">
+              <div class="flex justify-between items-center">
+                <p class="text-xs font-semibold text-[#68736f] uppercase tracking-wide">
+                  Pendaftaran Ditolak
+                </p>
+                <span class="h-9 w-9 rounded-xl bg-red-50 flex items-center justify-center text-lg">
+                  ×
+                </span>
+              </div>
+
+              <p class="text-3xl font-extrabold mt-3">12</p>
+              <p class="text-xs text-red-700 font-semibold mt-2">
+                Perlu ditindaklanjuti
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- DATA TABLE -->
+        <section class="bg-white rounded-2xl border border-[#e5e9df] shadow-sm overflow-hidden">
+
+          <!-- TABLE HEADER -->
+          <div class="px-5 sm:px-6 py-5 border-b border-[#e5e9df] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+
+            <div>
+              <h3 class="font-bold text-lg">
+                Daftar Pendaftaran Terbaru
+              </h3>
+
+              <p class="text-xs text-[#68736f] mt-1">
+                Data contoh pendaftaran calon siswa.
+              </p>
+            </div>
+
+            <a href="registration.html"
+              class="inline-flex justify-center bg-[#193b35] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[#28564e] transition">
+              Lihat Formulir ↗
+            </a>
+
+          </div>
+
+          <!-- SEARCH AND FILTER -->
+          <div class="p-5 sm:px-6 flex flex-col sm:flex-row gap-3">
+
+            <div class="relative w-full sm:max-w-xs">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Cari nama siswa..."
+                class="w-full px-4 py-3 text-sm border border-[#dce2d8] rounded-lg outline-none focus:ring-2 focus:ring-[#193b35] transition"
+              >
+            </div>
+
+            <select
+              id="statusFilter"
+              class="w-full sm:w-48 px-4 py-3 text-sm border border-[#dce2d8] rounded-lg bg-white outline-none focus:ring-2 focus:ring-[#193b35] transition"
+            >
+              <option value="all">Semua Status</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Disetujui</option>
+              <option value="rejected">Ditolak</option>
+            </select>
+
+          </div>
+
+          <!-- TABLE -->
+          <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[850px] text-left text-sm">
+
+              <thead>
+                <tr class="bg-[#f7f7f0] text-[#68736f] border-y border-[#e5e9df]">
+
+                  <th scope="col" class="py-4 px-6 font-semibold">Kode</th>
+                  <th scope="col" class="py-4 px-6 font-semibold">Nama Siswa</th>
+                  <th scope="col" class="py-4 px-6 font-semibold">Program</th>
+                  <th scope="col" class="py-4 px-6 font-semibold">Tanggal</th>
+                  <th scope="col" class="py-4 px-6 font-semibold">Status</th>
+                  <th scope="col" class="py-4 px-6 font-semibold">Aksi</th>
+
+                </tr>
+              </thead>
+
+              <tbody id="studentTable" class="divide-y divide-[#e5e9df]">
+
+                <!-- STUDENT 1 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="andi pratama"
+                  data-status="pending">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-001</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Andi Pratama</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Software Engineering</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">12 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Pending
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- STUDENT 2 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="siti rahma"
+                  data-status="approved">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-002</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Siti Rahma</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Visual Communication Design</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">11 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Disetujui
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- STUDENT 3 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="budi santoso"
+                  data-status="pending">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-003</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Budi Santoso</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Computer & Network Engineering</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">10 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Pending
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- STUDENT 4 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="dewi lestari"
+                  data-status="rejected">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-004</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Dewi Lestari</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Accounting & Finance</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">09 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-red-50 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Ditolak
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- STUDENT 5 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="rizky maulana"
+                  data-status="approved">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-005</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Rizky Maulana</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Hospitality Management</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">08 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Disetujui
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- STUDENT 6 -->
+                <tr class="student-row hover:bg-[#f7f7f0] transition"
+                  data-name="nadia putri"
+                  data-status="pending">
+
+                  <td class="py-4 px-6 font-mono text-xs">#FRM-006</td>
+
+                  <td class="py-4 px-6 font-semibold">
+                    <span class="student-name">Nadia Putri</span>
+                    <input type="text" class="edit-name hidden w-40 border border-[#dce2d8] rounded-lg px-2 py-2 text-sm font-normal focus:ring-2 focus:ring-[#193b35] outline-none">
+                  </td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-program">Culinary Arts</span>
+                    <select class="edit-program hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option>Software Engineering</option>
+                      <option>Visual Communication Design</option>
+                      <option>Computer & Network Engineering</option>
+                      <option>Accounting & Finance</option>
+                      <option>Hospitality Management</option>
+                      <option>Culinary Arts</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">07 Nov 2026</td>
+
+                  <td class="py-4 px-6">
+                    <span class="student-status bg-amber-50 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold">
+                      Pending
+                    </span>
+                    <select class="edit-status hidden border border-[#dce2d8] rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-[#193b35] outline-none">
+                      <option value="pending">Pending</option>
+                      <option value="approved">Disetujui</option>
+                      <option value="rejected">Ditolak</option>
+                    </select>
+                  </td>
+
+                  <td class="py-4 px-6 whitespace-nowrap">
+                    <button type="button" onclick="editStudent(this)"
+                      class="edit-button text-[#193b35] font-semibold underline underline-offset-4">
+                      Edit
+                    </button>
+                    <button type="button" onclick="saveStudent(this)"
+                      class="save-button hidden text-green-700 font-semibold underline underline-offset-4">
+                      Simpan
+                    </button>
+                    <button type="button" onclick="cancelEdit(this)"
+                      class="cancel-button hidden ml-2 text-red-600 font-semibold underline underline-offset-4">
+                      Batal
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <!-- EMPTY SEARCH RESULT -->
+          <div id="emptyMessage" class="hidden text-center py-12 px-5">
+            <p class="font-semibold">Data tidak ditemukan.</p>
+            <p class="text-sm text-[#68736f] mt-2">
+              Coba gunakan kata kunci atau filter status yang berbeda.
+            </p>
+          </div>
+
+          <!-- TABLE FOOTER -->
+          <div class="px-5 sm:px-6 py-4 border-t border-[#e5e9df] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+
+            <p id="resultCount" class="text-xs text-[#68736f]">
+              Menampilkan 6 dari 6 data contoh
+            </p>
+
+            <button id="resetFilter" type="button"
+              class="text-xs font-semibold text-[#193b35] underline underline-offset-4 hover:opacity-70 self-start sm:self-auto">
+              Reset filter
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- NOTE -->
+        <p class="text-xs text-[#68736f]">
+          Dashboard ini menggunakan data ilustrasi. Statistik dan data pendaftar belum terhubung ke database.
+        </p>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SEARCH, FILTER, AND EDIT SCRIPT -->
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const studentRows = document.querySelectorAll(".student-row");
+    const resultCount = document.getElementById("resultCount");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const resetFilter = document.getElementById("resetFilter");
+
+    // SEARCH AND FILTER
+    function filterStudents() {
+      const searchValue = searchInput.value.toLowerCase().trim();
+      const selectedStatus = statusFilter.value;
+
+      let visibleCount = 0;
+
+      studentRows.forEach((row) => {
+        const studentName = row.dataset.name;
+        const studentStatus = row.dataset.status;
+
+        const matchesName = studentName.includes(searchValue);
+        const matchesStatus =
+          selectedStatus === "all" || studentStatus === selectedStatus;
+
+        const isVisible = matchesName && matchesStatus;
+
+        row.classList.toggle("hidden", !isVisible);
+
+        if (isVisible) {
+          visibleCount++;
+        }
+      });
+
+      resultCount.textContent =
+        `Menampilkan ${visibleCount} dari ${studentRows.length} data contoh`;
+
+      emptyMessage.classList.toggle("hidden", visibleCount !== 0);
+    }
+
+    searchInput.addEventListener("input", filterStudents);
+    statusFilter.addEventListener("change", filterStudents);
+
+    resetFilter.addEventListener("click", () => {
+      searchInput.value = "";
+      statusFilter.value = "all";
+      filterStudents();
+    });
+
+    // EDIT STUDENT
+    function editStudent(button) {
+      const row = button.closest(".student-row");
+
+      const name = row.querySelector(".student-name");
+      const program = row.querySelector(".student-program");
+      const status = row.querySelector(".student-status");
+
+      const nameInput = row.querySelector(".edit-name");
+      const programInput = row.querySelector(".edit-program");
+      const statusInput = row.querySelector(".edit-status");
+
+      // Save original values in case admin cancels
+      nameInput.value = name.textContent.trim();
+      programInput.value = program.textContent.trim();
+
+      statusInput.value = row.dataset.status;
+
+      // Show editing fields
+      name.classList.add("hidden");
+      program.classList.add("hidden");
+      status.classList.add("hidden");
+
+      nameInput.classList.remove("hidden");
+      programInput.classList.remove("hidden");
+      statusInput.classList.remove("hidden");
+
+      row.querySelector(".edit-button").classList.add("hidden");
+      row.querySelector(".save-button").classList.remove("hidden");
+      row.querySelector(".cancel-button").classList.remove("hidden");
+
+      nameInput.focus();
+    }
+
+    // SAVE CHANGES
+    function saveStudent(button) {
+      const row = button.closest(".student-row");
+
+      const name = row.querySelector(".student-name");
+      const program = row.querySelector(".student-program");
+      const status = row.querySelector(".student-status");
+
+      const nameInput = row.querySelector(".edit-name");
+      const programInput = row.querySelector(".edit-program");
+      const statusInput = row.querySelector(".edit-status");
+
+      const newName = nameInput.value.trim();
+      const newProgram = programInput.value;
+      const newStatus = statusInput.value;
+
+      if (newName === "") {
+        alert("Nama siswa tidak boleh kosong.");
+        nameInput.focus();
+        return;
+      }
+
+      // Update student information
+      name.textContent = newName;
+      program.textContent = newProgram;
+
+      // Update status and its visual style
+      status.textContent =
+        newStatus === "approved" ? "Disetujui" :
+        newStatus === "rejected" ? "Ditolak" : "Pending";
+
+      status.className = "student-status px-3 py-1 rounded-full text-xs font-semibold";
+
+      if (newStatus === "approved") {
+        status.classList.add("bg-green-50", "text-green-700");
+      } else if (newStatus === "rejected") {
+        status.classList.add("bg-red-50", "text-red-700");
+      } else {
+        status.classList.add("bg-amber-50", "text-amber-700");
+      }
+
+      // Update search and filter data
+      row.dataset.name = newName.toLowerCase();
+      row.dataset.status = newStatus;
+
+      closeEditor(row);
+      filterStudents();
+    }
+
+    // CANCEL EDITING
+    function cancelEdit(button) {
+      const row = button.closest(".student-row");
+      closeEditor(row);
+    }
+
+    // CLOSE EDITOR
+    function closeEditor(row) {
+      row.querySelector(".student-name").classList.remove("hidden");
+      row.querySelector(".student-program").classList.remove("hidden");
+      row.querySelector(".student-status").classList.remove("hidden");
+
+      row.querySelector(".edit-name").classList.add("hidden");
+      row.querySelector(".edit-program").classList.add("hidden");
+      row.querySelector(".edit-status").classList.add("hidden");
+
+      row.querySelector(".edit-button").classList.remove("hidden");
+      row.querySelector(".save-button").classList.add("hidden");
+      row.querySelector(".cancel-button").classList.add("hidden");
+    }
+  </script>
+
+</body>
+</html>
